@@ -1,0 +1,28 @@
+{
+  "name": "@jason-te-sde/arcade-core",
+  "version": "1.0.0",
+  "description": "Pure, framework-free game logic for 2048.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "2048",
+    "game",
+    "puzzle"
+  ],
+  "author": "Jason Te",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jason-te-sde/arcade-core.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
