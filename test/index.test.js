@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createBoard, move, slide, spawn, canMove, hasMoves } from '../src/index.js';
+import { createBoard, createRng, move, slide, spawn, canMove, hasMoves } from '../src/index.js';
 
 const row = (values) => [values, [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
 
@@ -75,6 +75,23 @@ test('spawn fills exactly one empty cell with a 2 or a 4', () => {
 
 	const four = spawn(createBoard(), () => 0.95);
 	assert.equal(four.flat().filter((v) => v === 4).length, 1);
+});
+
+test('createRng gives the same spawns for the same seed', () => {
+	const play = (seed) => {
+		const rng = createRng(seed);
+		let board = createBoard();
+		for (let i = 0; i < 6; i++) board = spawn(board, rng);
+		return board;
+	};
+	assert.deepEqual(play(42), play(42));
+	assert.notDeepEqual(play(42), play(7));
+
+	const rng = createRng(1);
+	for (let i = 0; i < 1000; i++) {
+		const n = rng();
+		assert.ok(n >= 0 && n < 1);
+	}
 });
 
 test('spawn leaves a full board unchanged', () => {

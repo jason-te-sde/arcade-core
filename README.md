@@ -26,6 +26,15 @@ if (!hasMoves(board)) {
 }
 ```
 
+For a replayable game, pass a seeded generator to `spawn`:
+
+```js
+import { createRng } from '@jason-te-sde/arcade-core';
+
+const rng = createRng(42);
+board = spawn(board, rng); // same seed, same tiles every time
+```
+
 A board is a square array of rows. Empty cells are `0`:
 
 ```js
@@ -57,6 +66,7 @@ Directions are `'up'`, `'down'`, `'left'` and `'right'`.
 | `hasMoves(board)` | `true` if any direction would still change the board, `false` when the game is over. |
 | `canMove(board, direction)` | `true` if moving in that direction would change the board. |
 | `slide(board, direction)` | `{ board, points }`: the same board as `move`, plus the points earned (the total of every tile created by a merge). |
+| `createRng(seed)` | A seeded random number generator to pass to `spawn`. The same seed always gives the same spawns. |
 | `createBoard(size?)` | An empty `size × size` board (default 4). |
 | `DIRECTIONS` | `['up', 'down', 'left', 'right']` |
 
