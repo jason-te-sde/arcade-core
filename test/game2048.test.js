@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createBoard, createRng, move, slide, spawn, canMove, hasMoves } from '../src/index.js';
+import { createBoard, createRng, move, slide, spawn, canMove, hasMoves } from '../src/game2048.js';
 
 const row = (values) => [values, [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
 
